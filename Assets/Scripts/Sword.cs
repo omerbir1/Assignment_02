@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Sword : MonoBehaviour
 {
-    public int damage = 20; 
+    public int damage = 50; 
     private static string EnemyTag = "Enemy";
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -15,14 +15,17 @@ public class Sword : MonoBehaviour
     {
         
     }
-
-    private void OnTriggerEnter2D(Collider2D collision)
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        Skeleton enemy = collision.GetComponent<Skeleton>();
-        Debug.Log("hit");
-        if (enemy != null && enemy.CompareTag(EnemyTag))
+        if (!other.CompareTag(EnemyTag))
+            return;
+
+        Health enemyHealth = other.GetComponent<Health>();
+        if (enemyHealth == null)
         {
-            enemy.TakeDamage(damage);
+            return;
         }
+        enemyHealth.TakeDamage(damage);
     }
+
 }

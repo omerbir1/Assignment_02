@@ -4,7 +4,6 @@ using UnityEngine;
 public class Skeleton : MonoBehaviour
 {
     public float speed = 1f;
-    public float health = 100f;
     public float attackDistanceX = 1.5f; 
     public float verticalAlignmentThreshold = 0.15f;
     public float yOffset = 0f;
@@ -12,11 +11,13 @@ public class Skeleton : MonoBehaviour
     private Collider2D col;
     private Animator animator;
     private GameObject player;
+    private Health health;
     private Vector2 direction = Vector2.zero;
     private static string IsWalking = "IsWalking";
     private static string die = "Die";
     private static string takeHit = "TakeHit";
     private static string PlayerTag = "Player";
+    private static string SwordTag = "Sword";
     private float OriginalScaleX = 0;
 
     void Awake()
@@ -25,7 +26,9 @@ public class Skeleton : MonoBehaviour
         col = GetComponent<Collider2D>();
         animator = GetComponent<Animator>();
         OriginalScaleX = transform.localScale.x;
+        
         player = GameObject.FindGameObjectWithTag(PlayerTag);
+        health = GetComponent<Health>();
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -48,6 +51,9 @@ public class Skeleton : MonoBehaviour
 
     void HandleMovement()
     {
+        if (player == null)
+            return;
+        
         float distanceToPlayerX = player.transform.position.x - transform.position.x;
         if (distanceToPlayerX < 0)
             transform.localScale = new Vector3(-OriginalScaleX, transform.localScale.y, transform.localScale.z);
@@ -72,16 +78,17 @@ public class Skeleton : MonoBehaviour
             animator.SetBool(IsWalking, false);
         }
     }
-
-    public void TakeDamage(float damage)
+    
+    private void OnTriggerEnter2D(Collider2D other)
     {
-        health-=damage;
-        animator.SetTrigger(takeHit);
+        if (other.CompareTag(SwordTag))
+            animator.SetTrigger(takeHit);
         
     }
+    
     public void OnTakeHitFinished()
     {
-        if (health <= 0)
+        if (health.IsDead())
         {
             animator.SetTrigger(die);
         }

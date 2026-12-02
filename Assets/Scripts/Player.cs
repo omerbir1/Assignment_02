@@ -53,12 +53,12 @@ public class Player : MonoBehaviour
     {
         if (animator ==  null) return true;
 
-        // get current state
+        
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
 
         if (stateInfo.IsName(animationName))
         {
-            // check if state finished
+            
             return stateInfo.normalizedTime >= 1.0f;
         }
 
@@ -71,13 +71,11 @@ public class Player : MonoBehaviour
         {
             isAttacking = true;
             animator.SetTrigger(Sword1);
-            sword.SetActive(true);
         }
     }
     public void OnAttackFinished()
     {
         isAttacking = false;
-        sword.SetActive(false);
     }
     void HandleMovement()
     {
