@@ -1,31 +1,35 @@
 using UnityEngine;
 
 public class Sword : MonoBehaviour
-{
-    public int damage = 50; 
+{   
+    public int damage;
     private static string EnemyTag = "Enemy";
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    private static string PlayerTag = "Player";
+    
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (!other.CompareTag(EnemyTag))
-            return;
-
-        Health enemyHealth = other.GetComponent<Health>();
-        if (enemyHealth == null)
+        if (other.CompareTag(EnemyTag))
         {
-            return;
+            Enemy enemy = other.GetComponent<Enemy>();
+            Health enemyHealth = other.GetComponent<Health>();
+            if (enemyHealth == null || enemy == null)
+            {
+                return;
+            }
+            enemyHealth.TakeDamage(damage);
+            enemy.TakeHit();
         }
-        enemyHealth.TakeDamage(damage);
+        else if (other.CompareTag(PlayerTag))
+        {
+            Player player = other.GetComponent<Player>();
+            Health playerHealth = other.GetComponent<Health>();
+            if (playerHealth == null || player == null)
+            {
+                return;
+            }
+            playerHealth.TakeDamage(damage);
+            player.TakeHit();
+        }
     }
-
 }

@@ -3,74 +3,57 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    public float speed = 4.0f;
-    
-    private static string EnemyTag = "Enemy";
-    private static string IsWalking = "IsWalking";
-    private static string Sword1 = "Sword1";
-    private static string Sword1state = "Sword1";
-    private bool isAttacking = false;
-    public GameObject sword;
-    
     private SpriteRenderer sr;
     private Rigidbody2D rb;
     private Animator animator;
+    private Health health;
     
-    Vector2 movement = Vector2.zero;
-
+    public Vector2 minBounds = new Vector2(-8f, -4f); 
+    public Vector2 maxBounds = new Vector2(8f, 1f);  
+    public float speed = 4.0f;
     private float OriginalScaleX = 0;
-
+    private bool isAttacking = false;
+    private bool takingHit = false;
+    Vector2 movement = Vector2.zero;
     
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private static string IsWalking = "IsWalking";
+    private static string Attack = "Attack";
+    private static string takeHit = "TakeHit";
+    private static string die = "Die";
+    
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         animator = GetComponent<Animator>();
-
         OriginalScaleX = transform.localScale.x;
-
+        health = GetComponent<Health>();
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         
     }
 
-    // Update is called once per frame
     void Update()
     {
-
-        HandleSword();
-
+        HandleAttack();
         HandleMovement();
-
     }
     private void FixedUpdate()
     {
-        rb.MovePosition(rb.position + Time.fixedDeltaTime * speed * movement);
-    }
-    public static bool IsAnimationFinished(Animator animator, string animationName)
-    {
-        if (animator ==  null) return true;
+        Vector2 nextPosition = rb.position + movement * speed * Time.fixedDeltaTime;
+        nextPosition.x = Mathf.Clamp(nextPosition.x, minBounds.x, maxBounds.x);
+        nextPosition.y = Mathf.Clamp(nextPosition.y, minBounds.y, maxBounds.y);
+        rb.MovePosition(nextPosition);
 
-        
-        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
-
-        if (stateInfo.IsName(animationName))
-        {
-            
-            return stateInfo.normalizedTime >= 1.0f;
-        }
-
-        return true;
+        //rb.MovePosition(rb.position + Time.fixedDeltaTime * speed * movement);
     }
 
-    void HandleSword()
+    void HandleAttack()
     {
         if (Mouse.current.leftButton.wasPressedThisFrame && !isAttacking)
         {
             isAttacking = true;
-            animator.SetTrigger(Sword1);
+            animator.SetTrigger(Attack);
         }
     }
     public void OnAttackFinished()
@@ -104,8 +87,30 @@ public class Player : MonoBehaviour
             movement = Vector2.zero; 
             animator.SetBool(IsWalking, false);
         }
-        
-        
-
+    }
+    
+    public void TakeHit()
+    {
+        animator.SetTrigger(takeHit);
+        takingHit = true;
+    }
+    
+    public void OnTakeHitFinished()
+    {
+        if (health.IsDead())
+        {
+            Debug.Log("dead");
+            animator.SetTrigger(die);
+        }
+        else
+        {
+            takingHit = false;
+        }
+       
+    }
+    public void OnDieFinished()
+    {
+        Time.timeScale = 0f;
+        Debug.Log("You Lose!");
     }
 }
