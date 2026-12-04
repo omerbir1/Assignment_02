@@ -10,15 +10,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 2455799748516315856, guid: 6636698de0aa0a54e9ecc0bf12f10dfa, type: 3}
       propertyPath: m_Color.b
-      value: 0.47367746
+      value: 0.24944815
       objectReference: {fileID: 0}
     - target: {fileID: 2455799748516315856, guid: 6636698de0aa0a54e9ecc0bf12f10dfa, type: 3}
       propertyPath: m_Color.g
-      value: 0.99622643
+      value: 0.9245283
       objectReference: {fileID: 0}
     - target: {fileID: 2455799748516315856, guid: 6636698de0aa0a54e9ecc0bf12f10dfa, type: 3}
       propertyPath: m_Color.r
-      value: 0.8178761
+      value: 0.24944815
       objectReference: {fileID: 0}
     - target: {fileID: 5597731275884367552, guid: 6636698de0aa0a54e9ecc0bf12f10dfa, type: 3}
       propertyPath: m_Name

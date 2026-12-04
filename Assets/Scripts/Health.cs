@@ -29,7 +29,7 @@ public class Health : MonoBehaviour
         currentHealth -= amount;
         if (currentHealth < 0)
             currentHealth = 0;      
-        Debug.Log(currentHealth);
+        Debug.Log($"{name} health: {currentHealth}");
 
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
