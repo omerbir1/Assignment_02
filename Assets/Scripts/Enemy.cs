@@ -9,26 +9,26 @@ public class Enemy : MonoBehaviour
     private Animator animator;
     private GameObject player;
     private Health health;
-    
+
     public float speed = 1f;
-    public float attackRangeX = 1.5f; 
+    public float attackRangeX = 1.5f;
     public float yOffset = 1f;
     public float attackCooldown = 2f;
-    
+
     private Vector2 direction = Vector2.zero;
     private float originalScaleX = 0;
     private bool inRange = false;
     private bool takingHit = false;
     private bool inAttackCoroutine = false;
-    
+
     private Coroutine attackCoroutine;
-    
+
     private static string IsWalking = "IsWalking";
     private static string die = "Die";
     private static string takeHit = "TakeHit";
     private static string attack = "Attack";
     private static string PlayerTag = "Player";
-    
+
 
     void Awake()
     {
@@ -38,12 +38,10 @@ public class Enemy : MonoBehaviour
         originalScaleX = transform.localScale.x;
         player = GameObject.FindGameObjectWithTag(PlayerTag);
         health = GetComponent<Health>();
-        
     }
 
     void Start()
     {
-        
     }
 
     void Update()
@@ -54,28 +52,27 @@ public class Enemy : MonoBehaviour
             animator.SetBool(IsWalking, false);
             return;
         }
+
         HandleMovement();
         //אם אפשר לתקוף תתחיל קרוטינת תקיפה
         if (inRange && !takingHit && !inAttackCoroutine)
         {
-            attackCoroutine = StartCoroutine(WaitThenAttack());     
+            attackCoroutine = StartCoroutine(WaitThenAttack());
         }
-        
     }
 
     void FixedUpdate()
     {
-        
-        rb.MovePosition(rb.position + Time.fixedDeltaTime * direction * speed );
+        rb.MovePosition(rb.position + Time.fixedDeltaTime * direction * speed);
     }
 
     void HandleMovement()
     {
         if (player == null)
             return;
-        Vector2 enemyPos = rb.position; 
+        Vector2 enemyPos = rb.position;
         Vector2 playerPos = player.transform.position;
-        
+
         //קביעת כיוון
         float distanceToPlayerX = playerPos.x - enemyPos.x;
         float side;
@@ -84,12 +81,12 @@ public class Enemy : MonoBehaviour
             transform.localScale = new Vector3(originalScaleX, transform.localScale.y, transform.localScale.z);
             side = -1f;
         }
-        else 
+        else
         {
             transform.localScale = new Vector3(-originalScaleX, transform.localScale.y, transform.localScale.z);
             side = 1f;
         }
- 
+
         //בדיקה האם הגיע למיקום הדרוש
         Vector2 targetPosition = new Vector2(playerPos.x + (side * attackRangeX), playerPos.y + yOffset);
         float distanceToTarget = Vector2.Distance(transform.position, targetPosition);
@@ -106,7 +103,7 @@ public class Enemy : MonoBehaviour
             inRange = true;
         }
     }
-    
+
     private IEnumerator WaitThenAttack()
     {
         inAttackCoroutine = true;
@@ -115,9 +112,10 @@ public class Enemy : MonoBehaviour
         {
             animator.SetTrigger(attack);
         }
+
         inAttackCoroutine = false;
     }
-        
+
 
     public void TakeHit()
     {
@@ -128,10 +126,11 @@ public class Enemy : MonoBehaviour
             attackCoroutine = null;
             inAttackCoroutine = false;
         }
+
         animator.SetTrigger(takeHit);
         takingHit = true;
     }
-    
+
     public void OnTakeHitFinished()
     {
         if (health.IsDead())
@@ -142,13 +141,13 @@ public class Enemy : MonoBehaviour
         {
             takingHit = false;
         }
-       
     }
+
     public void OnDieFinished()
     {
+        if (GameManager.Instance != null)
+            GameManager.Instance.ShowWin();
         Destroy(gameObject);
         Time.timeScale = 0f;
-        Debug.Log("You Won!");
     }
-    
 }

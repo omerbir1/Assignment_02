@@ -110,7 +110,8 @@ public class Player : MonoBehaviour
     }
     public void OnDieFinished()
     {
+        if (GameManager.Instance != null)
+            GameManager.Instance.ShowLose();
         Time.timeScale = 0f;
-        Debug.Log("You Lose!");
     }
 }
