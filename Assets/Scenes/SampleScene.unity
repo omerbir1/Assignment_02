@@ -636,6 +636,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: GameUI
       objectReference: {fileID: 0}
+    - target: {fileID: 1684952354239523477, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3116891750072293593, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
       propertyPath: m_Pivot.x
       value: 0
@@ -714,6 +718,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3116891750072293593, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5023720297017818911, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8102887225384257662, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
