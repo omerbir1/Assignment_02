@@ -116,8 +116,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca0f7ae96b60fd544ada38a9c46de83c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameManager
-  WinTxt: {fileID: 6017998375114307324}
-  LoseTxt: {fileID: 0}
+  WinTxt: {fileID: 1684952354239523477}
+  LoseTxt: {fileID: 5023720297017818911}
 --- !u!1 &439872615250509398
 GameObject:
   m_ObjectHideFlags: 0
