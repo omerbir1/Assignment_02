@@ -21,6 +21,7 @@ public class GameManager : MonoBehaviour
     {
         if (WinTxt == null || LoseTxt == null)
         {
+            Debug.Log("GameManager: WinTxt or LoseTxt is not assigned");
             return;
         }
         WinTxt.SetActive(false);
