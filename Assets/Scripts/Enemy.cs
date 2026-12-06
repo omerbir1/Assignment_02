@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
 
     public float speed = 1f;
     public float attackRangeX = 1.5f;
+    public float targetPositionAccuracy = 0.1f;
     public float yOffset = 1f;
     public float attackCooldown = 2f;
 
@@ -23,25 +24,42 @@ public class Enemy : MonoBehaviour
     private Coroutine attackCoroutine;
 
     private static string IsWalking = "IsWalking";
-    private static string die = "Die";
-    private static string takeHit = "TakeHit";
-    private static string attack = "Attack";
+    private static string Die = "Die";
+    private static string TakeHit = "TakeHit";
+    private static string Attack = "Attack";
     private static string PlayerTag = "Player";
 
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        col = GetComponent<Collider2D>();
-        animator = GetComponent<Animator>();
-        originalScaleX = transform.localScale.x;
-        player = GameObject.FindGameObjectWithTag(PlayerTag);
+        if (rb == null)
+        {
+            Debug.Log("Enemy Rigidbody2D was missing, adding one");
+            rb = gameObject.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+        }
         health = GetComponent<Health>();
+        if (health == null)
+        {
+            Debug.Log("Enemy Health was missing, adding one");
+            health = gameObject.AddComponent<Health>();
+        }
+        animator = GetComponent<Animator>();
+        if ( animator == null)
+        {
+            Debug.Log("Enemy missing Animator");
+            return;
+        }
+        player = GameObject.FindGameObjectWithTag(PlayerTag);
+        if (player == null)
+        { 
+            Debug.Log("Enemy did not find player tag");
+            return;
+        }
+        originalScaleX = transform.localScale.x;
     }
-
-    void Start()
-    {
-    }
+    
 
     void Update()
     {
@@ -89,7 +107,7 @@ public class Enemy : MonoBehaviour
         //בדיקה האם הגיע למיקום הדרוש
         Vector2 targetPosition = new Vector2(playerPos.x + (side * attackRangeX), playerPos.y + yOffset);
         float distanceToTarget = Vector2.Distance(transform.position, targetPosition);
-        if (distanceToTarget > 0.1f)
+        if (distanceToTarget > targetPositionAccuracy)
         {
             inRange = false;
             direction = (targetPosition - (Vector2)transform.position).normalized;
@@ -109,14 +127,14 @@ public class Enemy : MonoBehaviour
         yield return new WaitForSeconds(attackCooldown);
         if (!takingHit && inRange)
         {
-            animator.SetTrigger(attack);
+            animator.SetTrigger(Attack);
         }
 
         inAttackCoroutine = false;
     }
 
 
-    public void TakeHit()
+    public void Take_Hit()
     {
         //אם יש קורוטינה תעצור אותה
         if (attackCoroutine != null)
@@ -126,7 +144,7 @@ public class Enemy : MonoBehaviour
             inAttackCoroutine = false;
         }
 
-        animator.SetTrigger(takeHit);
+        animator.SetTrigger(TakeHit);
         takingHit = true;
     }
 
@@ -134,7 +152,7 @@ public class Enemy : MonoBehaviour
     {
         if (health.IsDead())
         {
-            animator.SetTrigger(die);
+            animator.SetTrigger(Die);
         }
         else
         {

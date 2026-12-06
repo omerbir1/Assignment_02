@@ -3,14 +3,13 @@ using UnityEngine;
 public class Health : MonoBehaviour
 {
     public int startHealth = 100;
-    
-
     private int currentHealth;
 
     void Awake()
     {
         if (startHealth <= 0)
         {
+            Debug.Log("Start health must be greater than 0, correcting: start health = 100;");
             startHealth = 100;
         }
         currentHealth = startHealth;
@@ -31,16 +30,5 @@ public class Health : MonoBehaviour
             currentHealth = 0;      
         Debug.Log($"{name} health: {currentHealth}");
 
-    }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
     }
 }

@@ -1,31 +1,21 @@
-using System;
 using UnityEngine;
-using Random = UnityEngine.Random;
-
 public class EnemySpawn : MonoBehaviour
 {
     public GameObject[] enemies;
 
     private void Awake()
     {
-        SpwanEnemies();
+        SpawnEnemy();
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
-
-    void SpwanEnemies()
+    void SpawnEnemy()
     {
         int enemyType = Random.Range(0, enemies.Length);
+        if (enemies.Length == 0 || enemies[enemyType] == null)
+        {
+            Debug.Log("Enemy not found to spawn");
+            return;
+        }
         Instantiate(enemies[enemyType],transform.position,Quaternion.identity);
     }
 }

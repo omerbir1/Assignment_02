@@ -3,7 +3,6 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
-    private SpriteRenderer sr;
     private Rigidbody2D rb;
     private Animator animator;
     private Health health;
@@ -11,26 +10,37 @@ public class Player : MonoBehaviour
     public Vector2 minBounds = new Vector2(-8f, -4f); 
     public Vector2 maxBounds = new Vector2(8f, 1f);  
     public float speed = 4.0f;
-    private float OriginalScaleX = 0;
+    private float originalScaleX = 0;
     private bool isAttacking = false;
     private bool takingHit = false;
     Vector2 movement = Vector2.zero;
     
     private static string IsWalking = "IsWalking";
     private static string Attack = "Attack";
-    private static string takeHit = "TakeHit";
-    private static string die = "Die";
-    
+    private static string TakeHit = "TakeHit";
+    private static string Die = "Die";
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
-        animator = GetComponent<Animator>();
-        OriginalScaleX = transform.localScale.x;
+        if (rb == null)
+        {
+            Debug.Log("Player Rigidbody2D was missing, adding one");
+            rb = gameObject.AddComponent<Rigidbody2D>();
+            rb.bodyType = RigidbodyType2D.Kinematic;
+        }
         health = GetComponent<Health>();
-    }
-    void Start()
-    {
-        
+        if (health == null)
+        {
+            Debug.Log("Player Health was missing, adding one");
+            health = gameObject.AddComponent<Health>();
+        }
+        animator = GetComponent<Animator>();
+        if ( animator == null)
+        {
+            Debug.Log("Player missing Animator");
+            return;
+        }
+        originalScaleX = transform.localScale.x;
     }
 
     void Update()
@@ -44,13 +54,11 @@ public class Player : MonoBehaviour
         nextPosition.x = Mathf.Clamp(nextPosition.x, minBounds.x, maxBounds.x);
         nextPosition.y = Mathf.Clamp(nextPosition.y, minBounds.y, maxBounds.y);
         rb.MovePosition(nextPosition);
-
-        //rb.MovePosition(rb.position + Time.fixedDeltaTime * speed * movement);
     }
 
     void HandleAttack()
     {
-        if (Mouse.current.leftButton.wasPressedThisFrame && !isAttacking)
+        if (Mouse.current.leftButton.wasPressedThisFrame && !isAttacking && !takingHit)
         {
             isAttacking = true;
             animator.SetTrigger(Attack);
@@ -62,7 +70,7 @@ public class Player : MonoBehaviour
     }
     void HandleMovement()
     {
-        if (!isAttacking)
+        if (!isAttacking && !takingHit)
         {
             movement = Vector2.zero;
 
@@ -78,9 +86,9 @@ public class Player : MonoBehaviour
             animator.SetBool(IsWalking, movement.sqrMagnitude > 0);
             
             if (movement.x < 0)
-                transform.localScale = new Vector3(-OriginalScaleX, transform.localScale.y, transform.localScale.z);
+                transform.localScale = new Vector3(-originalScaleX, transform.localScale.y, transform.localScale.z);
             else if (movement.x > 0)
-                transform.localScale = new Vector3(OriginalScaleX, transform.localScale.y, transform.localScale.z);
+                transform.localScale = new Vector3(originalScaleX, transform.localScale.y, transform.localScale.z);
         }
         else
         {
@@ -89,9 +97,9 @@ public class Player : MonoBehaviour
         }
     }
     
-    public void TakeHit()
+    public void Take_Hit()
     {
-        animator.SetTrigger(takeHit);
+        animator.SetTrigger(TakeHit);
         takingHit = true;
     }
     
@@ -99,8 +107,7 @@ public class Player : MonoBehaviour
     {
         if (health.IsDead())
         {
-            Debug.Log("dead");
-            animator.SetTrigger(die);
+            animator.SetTrigger(Die);
         }
         else
         {
