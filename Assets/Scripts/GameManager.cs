@@ -4,8 +4,8 @@ public class GameManager : MonoBehaviour
 {
     public static GameManager Instance;
 
-    public GameObject WinTxt;
-    public GameObject LoseTxt;
+    public GameObject winPanel;
+    public GameObject losePanel;
 
     private bool isGameOver = false;
 
@@ -19,28 +19,28 @@ public class GameManager : MonoBehaviour
 
     void Start()
     {
-        if (WinTxt == null || LoseTxt == null)
+        if (winPanel == null || losePanel == null)
         {
             Debug.Log("GameManager: WinTxt or LoseTxt is not assigned");
             return;
         }
-        WinTxt.SetActive(false);
-        LoseTxt.SetActive(false);
+        winPanel.SetActive(false);
+        losePanel.SetActive(false);
     }
 
     public void ShowWin()
     {
-        if (isGameOver || WinTxt == null)
+        if (isGameOver || winPanel == null)
             return;
         isGameOver = true;
-        WinTxt.SetActive(true);
+        winPanel.SetActive(true);
     }
 
     public void ShowLose()
     {
-        if (isGameOver || LoseTxt == null)
+        if (isGameOver || losePanel == null)
             return;
         isGameOver = true;
-        LoseTxt.SetActive(true);
+        losePanel.SetActive(true);
     }
 }
