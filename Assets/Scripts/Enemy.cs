@@ -4,7 +4,6 @@ using UnityEngine;
 public class Enemy : MonoBehaviour
 {
     private Rigidbody2D rb;
-    private Collider2D col;
     private Animator animator;
     private GameObject player;
     private Health health;
@@ -32,6 +31,7 @@ public class Enemy : MonoBehaviour
 
     void Awake()
     {
+		originalScaleX = transform.localScale.x;
         rb = GetComponent<Rigidbody2D>();
         if (rb == null)
         {
@@ -57,7 +57,6 @@ public class Enemy : MonoBehaviour
             Debug.Log("Enemy did not find player tag");
             return;
         }
-        originalScaleX = transform.localScale.x;
     }
     
 

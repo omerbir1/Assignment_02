@@ -724,29 +724,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8102887225384257662, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
-      propertyPath: WinTxt
-      value: 
-      objectReference: {fileID: 8895603110605711885}
-    - target: {fileID: 8102887225384257662, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
-      propertyPath: LoseTxt
-      value: 
-      objectReference: {fileID: 8895603110605711884}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
---- !u!1 &8895603110605711884 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 5023720297017818911, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
-  m_PrefabInstance: {fileID: 8895603110605711883}
-  m_PrefabAsset: {fileID: 0}
---- !u!1 &8895603110605711885 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1684952354239523477, guid: f57aca8e9953c9b4db3b27700e2cf538, type: 3}
-  m_PrefabInstance: {fileID: 8895603110605711883}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

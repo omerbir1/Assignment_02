@@ -13,7 +13,7 @@ public class Player : MonoBehaviour
     private float originalScaleX = 0;
     private bool isAttacking = false;
     private bool takingHit = false;
-    Vector2 movement = Vector2.zero;
+    private Vector2 movement = Vector2.zero;
     
     private static string IsWalking = "IsWalking";
     private static string Attack = "Attack";
@@ -21,6 +21,7 @@ public class Player : MonoBehaviour
     private static string Die = "Die";
     void Awake()
     {
+        originalScaleX = transform.localScale.x;
         rb = GetComponent<Rigidbody2D>();
         if (rb == null)
         {
@@ -40,7 +41,6 @@ public class Player : MonoBehaviour
             Debug.Log("Player missing Animator");
             return;
         }
-        originalScaleX = transform.localScale.x;
     }
 
     void Update()

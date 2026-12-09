@@ -10,8 +10,13 @@ public class EnemySpawn : MonoBehaviour
 
     void SpawnEnemy()
     {
+        if (enemies.Length == 0 )
+        {
+            Debug.Log("There are no enemies in the scene");
+            return;
+        }
         int enemyType = Random.Range(0, enemies.Length);
-        if (enemies.Length == 0 || enemies[enemyType] == null)
+        if (enemies[enemyType] == null)
         {
             Debug.Log("Enemy not found to spawn");
             return;
