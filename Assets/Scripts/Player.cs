@@ -38,8 +38,8 @@ public class Player : MonoBehaviour
         animator = GetComponent<Animator>();
         if ( animator == null)
         {
-            Debug.Log("Player missing Animator");
-            return;
+            Debug.Log("Player missing Animator, adding one");
+            animator = gameObject.AddComponent<Animator>();
         }
     }
 
@@ -97,7 +97,7 @@ public class Player : MonoBehaviour
         }
     }
     
-    public void Take_Hit()
+    public void HandleTakeHit()
     {
         animator.SetTrigger(TakeHit);
         takingHit = true;

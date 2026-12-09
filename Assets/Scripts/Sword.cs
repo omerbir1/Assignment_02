@@ -5,7 +5,7 @@ public class Sword : MonoBehaviour
     public int damage;
     private static string EnemyTag = "Enemy";
     private static string PlayerTag = "Player";
-    private static string TakeHit = "Take_Hit";
+    private static string HandleTakeHit = "HandleTakeHit";
 
 
     private void OnTriggerEnter2D(Collider2D other)
@@ -21,7 +21,7 @@ public class Sword : MonoBehaviour
             if(targetHealth.IsDead())
                 return;
             targetHealth.TakeDamage(damage);
-            other.SendMessage(TakeHit,SendMessageOptions.DontRequireReceiver);
+            other.SendMessage(HandleTakeHit,SendMessageOptions.RequireReceiver);
 
         }
     }

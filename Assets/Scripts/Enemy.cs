@@ -48,8 +48,8 @@ public class Enemy : MonoBehaviour
         animator = GetComponent<Animator>();
         if ( animator == null)
         {
-            Debug.Log("Enemy missing Animator");
-            return;
+            Debug.Log("Enemy missing Animator, adding one");
+            animator = gameObject.AddComponent<Animator>();
         }
         player = GameObject.FindGameObjectWithTag(PlayerTag);
         if (player == null)
@@ -133,7 +133,7 @@ public class Enemy : MonoBehaviour
     }
 
 
-    public void Take_Hit()
+    public void HandleTakeHit()
     {
         //אם יש קורוטינה תעצור אותה
         if (attackCoroutine != null)

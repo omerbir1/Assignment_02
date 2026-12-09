@@ -12,7 +12,7 @@ public class EnemySpawn : MonoBehaviour
     {
         if (enemies.Length == 0 )
         {
-            Debug.Log("There are no enemies in the scene");
+            Debug.Log("There is no enemy prefabs in the script");
             return;
         }
         int enemyType = Random.Range(0, enemies.Length);
