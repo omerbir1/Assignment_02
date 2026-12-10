@@ -55,7 +55,6 @@ public class Enemy : MonoBehaviour
         if (player == null)
         { 
             Debug.Log("Enemy did not find player tag");
-            return;
         }
     }
     

@@ -21,7 +21,7 @@ public class GameManager : MonoBehaviour
     {
         if (winPanel == null || losePanel == null)
         {
-            Debug.Log("GameManager: WinTxt or LoseTxt is not assigned");
+            Debug.Log("GameManager: winPanel or losePanel is not assigned");
             return;
         }
         winPanel.SetActive(false);
